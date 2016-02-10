@@ -15,7 +15,7 @@ In OS X, as of 10.11.3 (El Capitan), the library is installed in
 ```
 but the files are symbolically linked in ``/usr/local/include`` and ``/usr/local/lib``, which should already be in $PATH.
 
-## Starting out with Boost
+### Starting out with Boost
 
 Here is a short code just to make sure that Boost is installed properly, and also
 to show some basic graph constructs using an adjacency list
