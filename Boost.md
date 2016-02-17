@@ -1,10 +1,11 @@
-The project uses Boost C++ Library, or more specifically, Boost Graph Library. At the time that the project was written, we used Version 1.60.0, but since only a very small subset of the library was used, we expect there should hardly be any incompatibilities with future versions of the Boost library.
+The project uses Boost C++ Library, or more specifically, Boost Graph Library. At the time that the project was written, we used version 1.60.0, but since only a very small subset of the library was used, we expect there should not be any incompatibilities with future versions of the Boost library.
 
 For a more complete reference to Boost Graph Library, [please refer to the following documentation](
 http://www.boost.org/doc/libs/1_60_0/libs/graph/doc/table_of_contents.html).
-For instruction on how to install Boost on UNIX-like system, [please refer to this guide](http://www.boost.org/doc/libs/1_60_0/more/getting_started/unix-variants.html),
-but if you are using OS X,
-it is much simpler to just use Homebrew [http://brew.sh/](http://brew.sh/), with
+For instruction on how to install Boost on UNIX-like system, [please refer to this guide](http://www.boost.org/doc/libs/1_60_0/more/getting_started/unix-variants.html).
+However, if you are using OS X,
+it is much simpler to install using Homebrew (install from [http://brew.sh/](http://brew.sh/)),
+with the command
 ```console
 > brew install boost
 ```
@@ -21,7 +22,7 @@ Here is a short code just to make sure that Boost is installed properly, and als
 to show some basic graph constructs using an adjacency list
 ([you can read more about it here]
 (http://www.boost.org/doc/libs/1_60_0/libs/graph/doc/adjacency_list.html)).
-These files can be found inside ``cpp/tutorial`` directory.
+The following code can be found inside ``cpp/tutorial`` directory.
 
 ```c++
 // quickstart.cpp
