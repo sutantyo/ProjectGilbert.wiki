@@ -1,7 +1,7 @@
 In this wiki entry we discuss the objectives of the project and give an overview of the data
 and the tools which were used to achieve these objectives.
 It is a good starting point to understand how the project was put together,
-and it contains links to other parts of the wiki where you can find
+and contains links to other parts of the wiki where you can find
 a more detailed explanation of a particular topic.
 
 ### The objective of the project
@@ -13,6 +13,7 @@ We then analyse the properties of the constructed graph and observe how these
 properties change over time.
 
 For a given graph, the properties that we are interested in are:
+
 1. The average degree of the nodes, i.e. on average, how many other taxis are connected to a single taxi.
 2. The number of connected components in the graph, i.e. how many connected subgraphs are there.
 3. The average size of the connected components in the graph.
@@ -32,6 +33,7 @@ and
 [taxi cabs in San Francisco](http://www.crawdad.org/epfl/mobility/20090224/).
 To reduce the size of the data, we modified it by reducing each entry to contain only four basic properties,
 namely:
+
 1. ``id``, the unique identifier for the taxi,
 2. ``time``, the timestamp, in UNIX epoch format, and
 3. ``x`` and ``y``, the latitudinal and longitudinal coordinates of the taxi at that given time
