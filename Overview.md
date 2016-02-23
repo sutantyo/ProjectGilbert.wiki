@@ -1,7 +1,7 @@
 In this wiki entry we discuss the objectives of the project and give an overview of the data
 and the tools which were used to achieve these objectives.
 It is a good starting point to understand how the project was put together,
-and contains links to other parts of the wiki where you can find
+and contains links to other parts of the wiki where one can find
 a more detailed explanation of a particular topic.
 
 ### The objective of the project
@@ -22,7 +22,7 @@ For a given graph, the properties that we are interested in are:
    to each other. A component may contain many triangles.
 
 The project offers several ways to visualise the data. The most interactive method is the map
-with a simple animation of the locations of the taxis.
+with a simple animation of the taxi movements on a google map overlay.
 
 
 ### The taxi data
@@ -36,7 +36,8 @@ namely:
 
 1. ``id``, the unique identifier for the taxi,
 2. ``time``, the timestamp, in UNIX epoch format, and
-3. ``x`` and ``y``, the latitudinal and longitudinal coordinates of the taxi at that given time
+3. ``x`` and ``y``, the latitudinal and longitudinal coordinates of the taxi at the time.
+
 In the case of the San Francisco data, we have one more property, ``occupied`` which denotes
 whether or not the taxi was occupied at the time.
 
@@ -44,7 +45,33 @@ The data for Rome is obtained from approximately 320 taxis over a period of 30 d
 whereas the data for San Francisco is obtained from approximately 500 taxis, also over a period
 of 30 days.
 The data are stored in two CSV files of sizes 1.04 GB and 457 MB respectively.
-The Rome data is larger since the taxis report their locations at every 15 seconds interval, whereas
-in the San Francisco data, the taxis report at every 60 seconds interval.
+The Rome data is larger since the taxis report their locations every 15 seconds, whereas
+in the San Francisco data, the taxis report in 60-seconds intervals.
 
-### The graph
+We also note that the original dataset contains some incorrect GPS readings,
+such as a taxi traversing the Pacific Ocean.
+It seemed necessary to cull these incorrect data, and it is easy enough to do so: simply decide
+on the map boundary and remove any data beyond these boundary.
+Another inconsistency which is harder to manage is erratic movements due to incorrect GPS reading,
+for example when a taxi gives a location readout 50km apart within a minute.
+Obviously it is too demanding to try to deal with this problem from the application (e.g. detecting
+if a movement is impossible), so we believe that any fix to this problem must come from fixing the data.
+We have not done any modification on this yet, and therefore it is possible to see this strange
+behaviour on the animation from time to time.
+
+### Constructing the graph
+
+The graph consists of taxi nodes with edges between two taxi nodes if one taxi is within a certain
+radius of the other.
+The algorithm to construct the graph is therefore straightforward: for each taxi node, look at every other taxi
+nodes and construct an edge if the distance to the other node is less than a certain value.
+
+Of course this method can be improved, for example,
+by dividing the map into sectors and checking only nodes in neighbouring sectors.
+However, since there are only hundreds of taxis, we think our simple approach is sufficient
+for the time being.
+
+Now, the important question is, how often do we update the graph? Since the taxis themselves only
+update their locations once in every 15 or 60 seconds interval, we have to make certain adjustments
+if we were to update the graph every second, for example by extrapolating the intermediate location
+between
