@@ -21,9 +21,8 @@ For a given graph, the properties that we are interested in are:
 5. The number of triangles in the graph. A triangle is a set of three vertices which are all connected
    to each other. A component may contain many triangles.
 
-The project offers several ways to visualise the data. The most interactive method is the map
-with a simple animation of the taxi movements on a google map overlay.
-
+The project offers several ways to visualise the data.
+One method is a simple animation of the taxi movements on a google map overlay.
 
 ### The taxi data
 
@@ -71,7 +70,28 @@ by dividing the map into sectors and checking only nodes in neighbouring sectors
 However, since there are only hundreds of taxis, we think our simple approach is sufficient
 for the time being.
 
-Now, the important question is, how often do we update the graph? Since the taxis themselves only
+Now, the important question is, how often do we update the graph, i.e. how often do we reconstruct the graph
+to reflect the movements of the taxis, hence creating new edges, components, etc?
+Since the taxis themselves only
 update their locations once in every 15 or 60 seconds interval, we have to make certain adjustments
-if we were to update the graph every second, for example by extrapolating the intermediate location
-between
+if we were to update the graph every second, for example by interpolating the intermediate location
+between two GPS readings.
+
+(Note that this is already done in the taxi animation. The d3.js animation library interpolates the location, with
+the unfortunate side effects of taxis going through blocks of buildings at times).
+
+In the end, we made the decision to update the graph only on certain time intervals, for example every 45 or 60 seconds
+(which can be selected by the user).
+In each update, we use the last known position of a taxi as its current location.
+For example, if we update the graph every minute, then the graph at timestamp 13:41 would show the location of each taxi
+based on the reported location after 13:40. If a taxi reports twice within this timeframe, then only the last location
+will be displayed, the first report will simply be discarded. If a taxi did not update its location within this time frame,
+then it will be removed. It is therefore possible to have a 'disappearing act' from time to time caused by a taxi not updating
+its location for some time.
+
+### Summary of project outcomes
+
+
+### Further challenges
+
+- two nodes meeting each other.
