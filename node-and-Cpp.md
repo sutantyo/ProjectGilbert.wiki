@@ -12,7 +12,7 @@ In order to use C++ together with Node.js, you need to create Node.js Addons.
 Node.js Addons are dynamically-linked shared objects that is written in C++ (or C),
 which can be loaded on Node.js script using <code>require()</code>, just like a Node.js module.
 
-** WARNING **  
+**WARNING**  
 
 From the official guide, since we are using V8 APIs and Node.js directly:
  It is important to understand that the V8 API can, and has, changed dramatically from one V8 release to the next
