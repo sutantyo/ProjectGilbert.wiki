@@ -1,4 +1,7 @@
-The project uses Boost C++ Library, or more specifically, Boost Graph Library. At the time that the project was written, we used version 1.60.0, but since only a very small subset of the library was used, we expect there should not be any incompatibilities with future versions of the Boost library.
+The project uses Boost C++ Library, or more specifically, Boost Graph Library.
+At the time of writing, the latest version of Boost is version 1.60.0, so that is
+what was used in this project, although we do not foresee any incompatibilities
+with future versions of Boost library.
 
 For a more complete reference to Boost Graph Library, [please refer to the following documentation](
 http://www.boost.org/doc/libs/1_60_0/libs/graph/doc/table_of_contents.html).
@@ -10,7 +13,7 @@ with the command
 > brew install boost
 ```
 
-In OS X, as of 10.11.3 (El Capitan), the library is installed in
+In OS X El Capitan 10.11.3
 ```console
 /usr/local/Cellar/boost/1.60.0_1
 ```

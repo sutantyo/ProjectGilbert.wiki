@@ -14,16 +14,16 @@ which can be loaded on Node.js script using <code>require()</code>, just like a 
 
 **WARNING**  
 
-We are using Node.js and V8 API directly, and 
-it is important to understand that the V8 API can, and has, changed dramatically 
+We are using Node.js and V8 API directly, and
+it is important to understand that the V8 API can, and has, changed dramatically
 from one V8 release to the next
-(and one major Node.js release to the next). With each change, 
-Addons may need to be updated and recompiled in order to continue functioning. 
+(and one major Node.js release to the next). With each change,
+Addons may need to be updated and recompiled in order to continue functioning.
 The Node.js release schedule is designed to minimize the frequency and impact of such changes but there is little that Node.js can do currently to ensure stability of the V8 APIs.
 
 ### Installation
 
-The following steps assumes the use of MacOS, so please adjust accordingly if you are using
+The following steps assumes the use of OS X, so please adjust accordingly if you are using
 a different platform. The packages used at the time of writing are as follows:
 
 * El Capitan 10.11.3
