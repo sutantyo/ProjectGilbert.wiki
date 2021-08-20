@@ -2,11 +2,10 @@ Welcome to the ProjectGilbert wiki!
 
 The first 
 
-a  
-  
-  
-  
-
+a\
+\
+\
+\
 b
 c
 
